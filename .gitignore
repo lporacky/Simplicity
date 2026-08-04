@@ -1,10 +1,35 @@
+# Dependencies
 node_modules/
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+
+# Generated and build output
+generated/
 dist/
 coverage/
-*.log
 
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated AI tool resources
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# Local project instructions
 /zadanie.txt
 /AGENTS.md
