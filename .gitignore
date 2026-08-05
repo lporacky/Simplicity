@@ -33,3 +33,14 @@ skills-lock.json
 # Local project instructions
 /zadanie.txt
 /AGENTS.md
+
+# React
+logs/
+lerna-debug.log*
+dist-ssr/
+*.local
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
