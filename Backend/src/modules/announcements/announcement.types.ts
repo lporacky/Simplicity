@@ -15,3 +15,8 @@ export type PatchAnnouncementInput = {
   content?: string;
   categoryIds?: number[];
 };
+
+export type AnnouncementFilters = {
+  search?: string;
+  categoryIds?: number[];
+};

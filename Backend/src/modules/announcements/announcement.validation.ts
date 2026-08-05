@@ -126,3 +126,44 @@ export function validateAnnouncementPatch(
 
   next();
 }
+
+export function validateAnnouncementFilters(
+  request: Request,
+  response: Response,
+  next: NextFunction,
+) {
+  const { search, categoryIds } = request.query;
+
+  if (
+    search !== undefined &&
+    (typeof search !== "string" || search.trim() === "")
+  ) {
+    response.status(400).json({
+      message: "Search must be a non-empty string",
+    });
+    return;
+  }
+
+  if (categoryIds !== undefined) {
+    if (typeof categoryIds !== "string") {
+      response.status(400).json({
+        message: "Category IDs must be comma-separated integers",
+      });
+      return;
+    }
+
+    const ids = categoryIds.split(",").map(Number);
+
+    if (
+      ids.length === 0 ||
+      ids.some((id) => !Number.isInteger(id) || id <= 0)
+    ) {
+      response.status(400).json({
+        message: "Category IDs must be positive integers",
+      });
+      return;
+    }
+  }
+
+  next();
+}

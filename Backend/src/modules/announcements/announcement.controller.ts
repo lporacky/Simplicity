@@ -7,13 +7,28 @@ import type {
 } from "./announcement.types.js";
 
 export async function getAnnouncements(
-  _request: Request,
+  request: Request,
   response: Response,
   next: NextFunction,
 ) {
   try {
+    const search =
+      typeof request.query.search === "string"
+        ? request.query.search.trim()
+        : undefined;
+
+    const categoryIds =
+      typeof request.query.categoryIds === "string"
+        ? [...new Set(
+            request.query.categoryIds.split(",").map(Number),
+          )]
+        : undefined;
+
     const announcements =
-      await announcementService.getAnnouncements();
+      await announcementService.getAnnouncements({
+        search,
+        categoryIds,
+      });
 
     response.json(announcements);
   } catch (error) {
