@@ -26,3 +26,27 @@ export async function apiGet<T>(
 
   return response.json() as Promise<T>
 }
+
+export async function apiPut<TResponse, TBody>(
+  path: string,
+  body: TBody,
+): Promise<TResponse> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: 'PUT',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  })
+
+  if (!response.ok) {
+    const error = (await response.json().catch(() => null)) as
+      | ApiErrorResponse
+      | null
+
+    throw new Error(error?.message ?? 'Request failed')
+  }
+
+  return response.json() as Promise<TResponse>
+}

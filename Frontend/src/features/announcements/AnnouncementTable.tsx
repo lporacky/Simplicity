@@ -68,7 +68,7 @@ export function AnnouncementTable({
               <td className="announcement-table__actions">
                 <Link
                   className="announcement-table__edit"
-                  to={`/announcements/${announcement.id}/edit`}
+                  to={`/announcements/${announcement.id}`}
                   aria-label={`Edit ${announcement.title}`}
                   title="Edit announcement"
                 >
