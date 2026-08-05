@@ -4,6 +4,7 @@ import type {
   CreateAnnouncementInput,
   PatchAnnouncementInput,
   UpdateAnnouncementInput,
+  AnnouncementFilters,
 } from "./announcement.types.js";
 
 async function requireAnnouncement(id: number) {
@@ -45,8 +46,40 @@ async function requireCategories(categoryIds: number[]) {
   return uniqueCategoryIds;
 }
 
-export function getAnnouncements() {
+export function getAnnouncements(
+  filters: AnnouncementFilters,
+) {
   return prisma.announcement.findMany({
+    where: {
+      ...(filters.search && {
+        OR: [
+          {
+            title: {
+              contains: filters.search,
+              mode: "insensitive",
+            },
+          },
+          {
+            content: {
+              contains: filters.search,
+              mode: "insensitive",
+            },
+          },
+        ],
+      }),
+      ...(filters.categoryIds?.length && {
+        categories: {
+          some: {
+            id: {
+              in: filters.categoryIds,
+            },
+          },
+        },
+      }),
+    },
+    include: {
+      categories: true,
+    },
     orderBy: {
       updatedAt: "desc",
     },

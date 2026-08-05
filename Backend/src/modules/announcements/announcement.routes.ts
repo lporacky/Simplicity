@@ -5,12 +5,14 @@ import {
   validateAnnouncementBody,
   validateAnnouncementId,
   validateAnnouncementPatch,
+  validateAnnouncementFilters,
 } from "./announcement.validation.js";
 
 export const announcementRouter = Router();
 
 announcementRouter.get(
   "/",
+  validateAnnouncementFilters,
   announcementController.getAnnouncements,
 );
 
