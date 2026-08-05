@@ -1,22 +1,26 @@
 import { prisma } from "../../config/prisma.js";
 import { AppError } from "../../errors/app-error.js";
 import type {
+  AnnouncementFilters,
   CreateAnnouncementInput,
   PatchAnnouncementInput,
   UpdateAnnouncementInput,
-  AnnouncementFilters,
 } from "./announcement.types.js";
 
 async function requireAnnouncement(id: number) {
-  const announcement = await prisma.announcement.findUnique({
-    where: { id },
-    include: {
-      categories: true,
-    },
-  });
+  const announcement =
+    await prisma.announcement.findUnique({
+      where: { id },
+      include: {
+        categories: true,
+      },
+    });
 
   if (!announcement) {
-    throw new AppError(404, "Announcement not found");
+    throw new AppError(
+      404,
+      "Announcement not found",
+    );
   }
 
   return announcement;
@@ -36,7 +40,9 @@ async function requireCategories(categoryIds: number[]) {
     },
   });
 
-  if (categories.length !== uniqueCategoryIds.length) {
+  if (
+    categories.length !== uniqueCategoryIds.length
+  ) {
     throw new AppError(
       400,
       "One or more categories do not exist",
@@ -101,6 +107,7 @@ export async function createAnnouncement(
     data: {
       title: input.title.trim(),
       content: input.content.trim(),
+      publishedAt: new Date(input.publishedAt),
       categories: {
         connect: categoryIds.map((id) => ({ id })),
       },
@@ -125,6 +132,7 @@ export async function updateAnnouncement(
     data: {
       title: input.title.trim(),
       content: input.content.trim(),
+      publishedAt: new Date(input.publishedAt),
       categories: {
         set: categoryIds.map((categoryId) => ({
           id: categoryId,
@@ -136,6 +144,7 @@ export async function updateAnnouncement(
     },
   });
 }
+
 export async function patchAnnouncement(
   id: number,
   input: PatchAnnouncementInput,
@@ -155,6 +164,9 @@ export async function patchAnnouncement(
       }),
       ...(input.content !== undefined && {
         content: input.content.trim(),
+      }),
+      ...(input.publishedAt !== undefined && {
+        publishedAt: new Date(input.publishedAt),
       }),
       ...(categoryIds !== undefined && {
         categories: {

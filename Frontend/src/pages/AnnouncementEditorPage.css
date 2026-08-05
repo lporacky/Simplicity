@@ -1,0 +1,124 @@
+.announcement-editor {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.announcement-editor__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  color: #555555;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.announcement-editor__back:hover {
+  color: #202020;
+}
+
+.announcement-editor__title {
+  margin: 0;
+  color: #202020;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 650;
+}
+
+.announcement-editor__content {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #e6e6e6;
+}
+
+.announcement-editor__error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.announcement-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.announcement-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #303030;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.announcement-form__field input,
+.announcement-form__field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d5d5d5;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #202020;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.announcement-form__field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.announcement-form__field input:focus,
+.announcement-form__field textarea:focus {
+  border-color: #777777;
+  outline: 2px solid rgb(32 32 32 / 10%);
+}
+
+
+.announcement-form__categories legend {
+  width: 100%;
+  margin-bottom: 8px;
+  color: #303030;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+.announcement-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.announcement-form__cancel,
+.announcement-form__submit {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 5px;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.announcement-form__cancel {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d5d5d5;
+  color: #303030;
+}
+
+.announcement-form__submit {
+  border: 1px solid #202020;
+  background: #202020;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.announcement-form__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
