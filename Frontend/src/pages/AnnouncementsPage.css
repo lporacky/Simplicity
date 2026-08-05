@@ -1,0 +1,32 @@
+.announcements-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.announcements-page__title {
+  margin: 0;
+  color: #202020;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 650;
+}
+
+.announcements-page__content {
+  margin-top: 72px;
+}
+
+.announcements-page__status {
+  margin: 0;
+  padding: 24px 12px;
+  border-top: 1px solid #e6e6e6;
+  border-bottom: 1px solid #e6e6e6;
+  color: #666666;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .announcements-page__content {
+    margin-top: 40px;
+  }
+}
