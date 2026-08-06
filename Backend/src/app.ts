@@ -5,6 +5,7 @@ import { categoryRouter } from "./modules/categories/category.routes.js";
 import { announcementRouter } from "./modules/announcements/announcement.routes.js";
 import swaggerUi from "swagger-ui-express";
 import { openApiDocument } from "./docs/openapi.js";
+import { notFoundMiddleware } from "./middleware/not-found.middleware.js";
 
 export const app = express();
 
@@ -22,4 +23,6 @@ app.use(
   swaggerUi.serve,
   swaggerUi.setup(openApiDocument),
 );
+
+app.use(notFoundMiddleware);
 app.use(errorMiddleware);
