@@ -1,11 +1,19 @@
+import {
+  apiGet,
+  apiPut,
+} from '../../../api/client'
 import type {
   Announcement,
   UpdateAnnouncementInput,
-} from '../features/announcements/announcement.types'
-import { apiGet, apiPut } from './client'
+} from '../announcement.types'
 
-export function getAnnouncements(signal?: AbortSignal) {
-  return apiGet<Announcement[]>('/announcements', signal)
+export function getAnnouncements(
+  signal?: AbortSignal,
+) {
+  return apiGet<Announcement[]>(
+    '/announcements',
+    signal,
+  )
 }
 
 export function getAnnouncement(
@@ -22,7 +30,10 @@ export function updateAnnouncement(
   announcementId: number,
   input: UpdateAnnouncementInput,
 ) {
-  return apiPut<Announcement, UpdateAnnouncementInput>(
+  return apiPut<
+    Announcement,
+    UpdateAnnouncementInput
+  >(
     `/announcements/${announcementId}`,
     input,
   )

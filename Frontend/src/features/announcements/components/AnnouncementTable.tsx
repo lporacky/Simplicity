@@ -1,7 +1,7 @@
 import { Pencil } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import type { Announcement } from './announcement.types'
-import './AnnouncementTable.css'
+import type { Announcement } from '../announcement.types'
+import '../../../styles/AnnouncementTable.css'
 
 type AnnouncementTableProps = {
   announcements: Announcement[]

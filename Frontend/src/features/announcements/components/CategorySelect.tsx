@@ -1,6 +1,6 @@
 import Select from 'react-select'
-import type { Category } from '../../features/announcements/announcement.types'
-import './CategorySelect.css'
+import type { Category } from '../announcement.types'
+import '../../../styles/CategorySelect.css'
 
 type CategoryOption = {
   value: number
@@ -20,13 +20,16 @@ export function CategorySelect({
   onChange,
   disabled = false,
 }: CategorySelectProps) {
-  const options: CategoryOption[] = categories.map((category) => ({
-    value: category.id,
-    label: category.name,
-  }))
+  const options: CategoryOption[] = categories.map(
+    (category) => ({
+      value: category.id,
+      label: category.name,
+    }),
+  )
 
-  const selectedOptions = options.filter((option) =>
-    selectedIds.includes(option.value),
+  const selectedOptions = options.filter(
+    (option) =>
+      selectedIds.includes(option.value),
   )
 
   return (
@@ -38,13 +41,19 @@ export function CategorySelect({
         options={options}
         value={selectedOptions}
         onChange={(newOptions) => {
-          onChange(newOptions.map((option) => option.value))
+          onChange(
+            newOptions.map(
+              (option) => option.value,
+            ),
+          )
         }}
         isDisabled={disabled}
         closeMenuOnSelect={false}
         hideSelectedOptions
         placeholder="Select categories..."
-        noOptionsMessage={() => 'No categories available'}
+        noOptionsMessage={() =>
+          'No categories available'
+        }
         classNamePrefix="category-select"
       />
     </label>
