@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Megaphone } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
-import './AppLayout.css'
+import '../styles/AppLayout.css'
 
 type AppLayoutProps = {
   children: ReactNode
