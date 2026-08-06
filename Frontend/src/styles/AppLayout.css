@@ -1,13 +1,13 @@
 .app-layout {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: 13.75rem minmax(0, 1fr);
   background: #ffffff;
 }
 
 .sidebar {
   min-height: 100vh;
-  padding: 20px 12px;
+  padding: 1.25rem 0.75rem;
   background: #f7f7f7;
   border-right: 1px solid #eeeeee;
 }
@@ -16,15 +16,15 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 10px 20px;
+  padding: 0 0.625rem 1.25rem;
   color: #202020;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
 .sidebar__logo {
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -32,7 +32,7 @@
   border-radius: 50%;
   background: #ffffff;
   color: #61752d;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -45,11 +45,11 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 40px;
-  padding: 0 12px;
-  border-radius: 6px;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 0.375rem;
   color: #252525;
-  font-size: 13px;
+  font-size: 0.8125rem;
   text-decoration: none;
 }
 
@@ -67,7 +67,7 @@
 
 .main-content {
   min-width: 0;
-  padding: 56px 28px 40px;
+  padding: 3.5rem 1.75rem 2.5rem;
 }
 
 @media (max-width: 700px) {
@@ -77,16 +77,16 @@
 
   .sidebar {
     min-height: auto;
-    padding: 12px;
+    padding: 0.75rem;
     border-right: 0;
     border-bottom: 1px solid #eeeeee;
   }
 
   .sidebar__brand {
-    padding-bottom: 12px;
+    padding-bottom: 0.75rem;
   }
 
   .main-content {
-    padding: 32px 16px;
+    padding: 2rem 1rem;
   }
 }

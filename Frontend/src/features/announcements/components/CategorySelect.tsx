@@ -34,8 +34,10 @@ export function CategorySelect({
 
   return (
     <label className="category-select-field">
-      <span>Categories</span>
-
+      <span className="category-select-field__label">Category</span>
+      <span className="category-select-field__description">
+        Select category so readers know what your announcement is about.
+      </span>
       <Select<CategoryOption, true>
         isMulti
         options={options}

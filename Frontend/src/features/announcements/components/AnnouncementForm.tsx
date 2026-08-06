@@ -1,5 +1,4 @@
 import type { FormEvent } from 'react'
-import { Link } from 'react-router-dom'
 import { CategorySelect } from './CategorySelect'
 import { PublicationDateInput } from './PublicationDateInput'
 import type { Category } from '../announcement.types'
@@ -49,7 +48,6 @@ export function AnnouncementForm({
             onTitleChange(event.target.value)
           }
           disabled={isSaving}
-          required
         />
       </label>
 
@@ -63,7 +61,6 @@ export function AnnouncementForm({
           }
           disabled={isSaving}
           rows={10}
-          required
         />
       </label>
 
@@ -80,23 +77,17 @@ export function AnnouncementForm({
         disabled={isSaving}
       />
 
-      {errorMessage && (
-        <p
-          className="announcement-form__error"
-          role="alert"
-        >
-          {errorMessage}
-        </p>
-      )}
 
       <div className="announcement-form__actions">
-        <Link
-          className="announcement-form__cancel"
-          to="/announcements"
-        >
-          Cancel
-        </Link>
 
+        {errorMessage && (
+          <p
+            className="announcement-form__error"
+            role="alert"
+          >
+            {errorMessage}
+          </p>
+        )}
         <button
           className="announcement-form__submit"
           type="submit"

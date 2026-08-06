@@ -10,22 +10,22 @@
   border-collapse: collapse;
   table-layout: fixed;
   color: #202020;
-  font-size: 13px;
+  font-size: 0.8125rem;
   text-align: left;
 }
 
 .announcement-table th,
 .announcement-table td {
-  height: 42px;
-  padding: 0 12px;
+  height: 2.5rem;
+  padding: 0 0.75rem;
   border-bottom: 1px solid #e6e6e6;
   vertical-align: middle;
 }
 
 .announcement-table th {
-  color: #383838;
-  font-size: 12px;
-  font-weight: 600;
+  color: #000000;
+  font-size: 0.75rem;
+  font-weight: 800;
 }
 
 .announcement-table th:nth-child(1) {
@@ -45,7 +45,7 @@
 }
 
 .announcement-table th:last-child {
-  width: 48px;
+  width: 3rem;
 }
 
 .announcement-table tbody tr:hover {
@@ -57,8 +57,8 @@
 }
 
 .announcement-table__edit {
-  width: 30px;
-  height: 30px;
+  width: 1.8rem;
+  height: 1.8rem;
   display: inline-grid;
   place-items: center;
   border-radius: 4px;
