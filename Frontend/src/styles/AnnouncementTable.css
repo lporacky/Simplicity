@@ -23,9 +23,9 @@
 }
 
 .announcement-table th {
-  color: #383838;
+  color: #000000;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .announcement-table th:nth-child(1) {

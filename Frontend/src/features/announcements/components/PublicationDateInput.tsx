@@ -19,7 +19,6 @@ export function PublicationDateInput({
         onChange={(event) => onChange(event.target.value)}
         placeholder="MM/DD/YYYY HH:mm"
         disabled={disabled}
-        required
         inputMode="numeric"
         autoComplete="off"
         aria-describedby="publication-date-help"

@@ -48,7 +48,6 @@ export function AnnouncementForm({
             onTitleChange(event.target.value)
           }
           disabled={isSaving}
-          required
         />
       </label>
 
@@ -62,7 +61,6 @@ export function AnnouncementForm({
           }
           disabled={isSaving}
           rows={10}
-          required
         />
       </label>
 
@@ -79,17 +77,17 @@ export function AnnouncementForm({
         disabled={isSaving}
       />
 
-      {errorMessage && (
-        <p
-          className="announcement-form__error"
-          role="alert"
-        >
-          {errorMessage}
-        </p>
-      )}
 
       <div className="announcement-form__actions">
 
+        {errorMessage && (
+          <p
+            className="announcement-form__error"
+            role="alert"
+          >
+            {errorMessage}
+          </p>
+        )}
         <button
           className="announcement-form__submit"
           type="submit"
