@@ -1,27 +1,30 @@
 .announcement-form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 1.5rem;
 }
 
 .announcement-form__field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.25rem;
   color: #303030;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
+  color: #666666;
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 
 .announcement-form__field input,
 .announcement-form__field textarea {
   width: 80%;
-  padding: 10px 12px;
+  padding: 0.5rem 0.75rem;
   border: 1px solid #d5d5d5;
-  border-radius: 5px;
+  border-radius: 0.3125rem;
   background: #ffffff;
   color: #202020;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 400;
 }
 
@@ -39,25 +42,25 @@
 .announcement-form__error {
   margin: 0;
   color: #b42318;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .announcement-form__actions {
+  width: 80%;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 12px;
-  padding-top: 8px;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
 }
 
 .announcement-form__cancel,
 .announcement-form__submit {
-  min-height: 38px;
-  padding: 0 16px;
-  border-radius: 40px;
-  font-size: 13px;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 2.5rem;
+  font-size: 0.8125rem;
   text-decoration: none;
-  
 }
 
 .announcement-form__cancel {
@@ -69,12 +72,21 @@
 
 .announcement-form__submit {
   border: 0;
-  background: #ff7316;
+  background: #ffb84e;
   color: #000000;
   cursor: pointer;
+  font-weight: 600;
 }
 
 .announcement-form__submit:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+.announcement-form__field__label {
+  color: #202020;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
 }

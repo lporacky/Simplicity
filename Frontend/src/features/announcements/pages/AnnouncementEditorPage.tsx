@@ -56,7 +56,7 @@ export function AnnouncementEditorPage() {
 
 
         <h1 className="announcement-editor__title">
-          Edit announcement
+          Edit the announcement
         </h1>
 
         <div className="announcement-editor__content">

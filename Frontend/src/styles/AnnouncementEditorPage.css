@@ -4,35 +4,21 @@
   margin: 0 auto;
 }
 
-.announcement-editor__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 28px;
-  color: #555555;
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.announcement-editor__back:hover {
-  color: #202020;
-}
-
 .announcement-editor__title {
   margin: 0;
   color: #202020;
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1.2;
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .announcement-editor__content {
-  margin-top: 2rem;
+  margin-top: 1rem;
   padding-top: 1rem;
 }
 
 .announcement-editor__error {
   margin: 0;
   color: #b42318;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }

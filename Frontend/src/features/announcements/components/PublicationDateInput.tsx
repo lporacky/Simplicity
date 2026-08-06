@@ -11,7 +11,7 @@ export function PublicationDateInput({
 }: PublicationDateInputProps) {
   return (
     <label className="announcement-form__field">
-      <span>Publication date</span>
+      <span className="announcement-form__field__label">Publication date</span>
 
       <input
         type="text"
@@ -25,9 +25,9 @@ export function PublicationDateInput({
         aria-describedby="publication-date-help"
       />
 
-      <small id="publication-date-help">
+      {/* <small id="publication-date-help">
         Format: MM/DD/YYYY HH:mm
-      </small>
+      </small> */}
     </label>
   )
 }

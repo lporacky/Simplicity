@@ -7,26 +7,26 @@
 .announcements-page__title {
   margin: 0;
   color: #202020;
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1.2;
   font-weight: 650;
 }
 
 .announcements-page__content {
-  margin-top: 72px;
+  margin-top: 4.5rem;
 }
 
 .announcements-page__status {
   margin: 0;
-  padding: 24px 12px;
+  padding: 1.5rem 0.75rem;
   border-top: 1px solid #e6e6e6;
   border-bottom: 1px solid #e6e6e6;
   color: #666666;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 700px) {
   .announcements-page__content {
-    margin-top: 40px;
+    margin-top: 2.5rem;
   }
 }

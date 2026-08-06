@@ -1,5 +1,4 @@
 import type { FormEvent } from 'react'
-import { Link } from 'react-router-dom'
 import { CategorySelect } from './CategorySelect'
 import { PublicationDateInput } from './PublicationDateInput'
 import type { Category } from '../announcement.types'
@@ -90,12 +89,6 @@ export function AnnouncementForm({
       )}
 
       <div className="announcement-form__actions">
-        <Link
-          className="announcement-form__cancel"
-          to="/announcements"
-        >
-          Cancel
-        </Link>
 
         <button
           className="announcement-form__submit"
