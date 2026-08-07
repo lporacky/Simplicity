@@ -1,0 +1,457 @@
+POSTMAN TEST SCENÁRE – SIMPLICITY BACKEND
+=========================================
+
+BASE URL:
+http://localhost:3000
+
+Odporúčané Postman premenné:
+{{baseUrl}} = http://localhost:3000
+{{announcementId}} = ID existujúceho oznamu
+{{validCategoryId}} = ID existujúcej kategórie
+{{secondCategoryId}} = ID druhej existujúcej kategórie
+
+==================================================
+POST /api/announcements
+==================================================
+
+SCENÁR 1 – Úspešné vytvorenie oznamu
+Očakávaný status: 201
+
+{
+  "title": "Odstávka vody na Hlavnej ulici",
+  "content": "Dodávka vody bude prerušená 12. augusta 2026 od 08:00 do 14:00.",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": [1, 6]
+}
+
+
+SCENÁR 2 – Úspešné vytvorenie oznamu s jednou kategóriou
+Očakávaný status: 201
+
+{
+  "title": "Letné kino v mestskom parku",
+  "content": "Premietanie filmu sa uskutoční v sobotu o 20:30. Vstup je bezplatný.",
+  "publishedAt": "2026-08-15T18:30:00.000Z",
+  "categoryIds": [4]
+}
+
+
+SCENÁR 3 – Úspešné vytvorenie oznamu pre rodiny
+Očakávaný status: 201
+
+{
+  "title": "Rodinný deň pri jazere",
+  "content": "Pre deti a rodičov budú pripravené súťaže, občerstvenie a hudobný program.",
+  "publishedAt": "2026-08-20T09:00:00.000Z",
+  "categoryIds": [2, 9]
+}
+
+
+SCENÁR 4 – Title chýba
+Očakávaný status: 400
+Očakávaná správa: Title is required
+
+{
+  "content": "Obsah oznamu bez názvu.",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": [1]
+}
+
+
+SCENÁR 5 – Title je prázdny
+Očakávaný status: 400
+Očakávaná správa: Title is required
+
+{
+  "title": "   ",
+  "content": "Obsah oznamu.",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": [1]
+}
+
+
+SCENÁR 6 – Content chýba
+Očakávaný status: 400
+Očakávaná správa: Content is required
+
+{
+  "title": "Oznam bez obsahu",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": [1]
+}
+
+
+SCENÁR 7 – Content je prázdny
+Očakávaný status: 400
+Očakávaná správa: Content is required
+
+{
+  "title": "Oznam s prázdnym obsahom",
+  "content": "",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": [1]
+}
+
+
+SCENÁR 8 – Neplatný dátum
+Očakávaný status: 400
+Očakávaná správa: A valid publication date is required
+
+{
+  "title": "Oznam s neplatným dátumom",
+  "content": "Tento request má neplatný dátum publikovania.",
+  "publishedAt": "zajtra-rano",
+  "categoryIds": [1]
+}
+
+
+SCENÁR 9 – Dátum chýba
+Očakávaný status: 400
+Očakávaná správa: A valid publication date is required
+
+{
+  "title": "Oznam bez dátumu",
+  "content": "V tomto requeste chýba dátum publikovania.",
+  "categoryIds": [1]
+}
+
+
+SCENÁR 10 – Prázdne pole kategórií
+Očakávaný status: 400
+Očakávaná správa: At least one valid category ID is required
+
+{
+  "title": "Oznam bez kategórie",
+  "content": "Tento oznam nemá vybranú žiadnu kategóriu.",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": []
+}
+
+
+SCENÁR 11 – CategoryIds nie je pole
+Očakávaný status: 400
+Očakávaná správa: At least one valid category ID is required
+
+{
+  "title": "Nesprávny formát kategórie",
+  "content": "CategoryIds je číslo namiesto poľa.",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": 1
+}
+
+
+SCENÁR 12 – Neplatné ID kategórie
+Očakávaný status: 400
+Očakávaná správa: At least one valid category ID is required
+
+{
+  "title": "Neplatné ID kategórie",
+  "content": "Pole obsahuje nulové a záporné ID.",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": [0, -1]
+}
+
+
+SCENÁR 13 – Neexistujúca kategória
+Očakávaný status: 400
+Očakávaná správa: One or more categories do not exist
+
+{
+  "title": "Neexistujúca kategória",
+  "content": "Kategória s ID 999999 pravdepodobne neexistuje.",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": [999999]
+}
+
+
+SCENÁR 14 – Jedna existujúca a jedna neexistujúca kategória
+Očakávaný status: 400
+Očakávaná správa: One or more categories do not exist
+
+{
+  "title": "Kombinácia kategórií",
+  "content": "Jedna kategória existuje a druhá nie.",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": [1, 999999]
+}
+
+
+SCENÁR 15 – CategoryIds obsahuje text
+Očakávaný status: 400
+Očakávaná správa: At least one valid category ID is required
+
+{
+  "title": "Textové ID kategórie",
+  "content": "ID kategórie musí byť celé číslo.",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": ["1"]
+}
+
+
+SCENÁR 16 – Orezanie medzier pri vytvorení
+Očakávaný status: 201
+V odpovedi majú byť title a content bez krajných medzier.
+
+{
+  "title": "   Oznam s medzerami   ",
+  "content": "   Backend má odstrániť medzery na začiatku a konci.   ",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": [1]
+}
+
+
+SCENÁR 17 – Duplicitné kategórie
+Očakávaný status: 201
+Kategória s ID 1 má byť vo výsledku iba raz.
+
+{
+  "title": "Duplicitné kategórie",
+  "content": "Rovnaké ID kategórie je odoslané viackrát.",
+  "publishedAt": "2026-08-10T08:00:00.000Z",
+  "categoryIds": [1, 1, 1, 2]
+}
+
+
+==================================================
+PUT /api/announcements/1
+==================================================
+
+POZOR:
+Scenáre predpokladajú, že oznam s ID 1 existuje.
+
+
+SCENÁR 18 – Úspešné kompletné prepísanie oznamu
+Očakávaný status: 200
+
+{
+  "title": "Aktualizovaný mestský oznam",
+  "content": "Pôvodný obsah oznamu bol kompletne nahradený.",
+  "publishedAt": "2026-08-21T10:30:00.000Z",
+  "categoryIds": [1, 2]
+}
+
+
+SCENÁR 19 – PUT bez title
+Očakávaný status: 400
+Očakávaná správa: Title is required
+
+{
+  "content": "Kompletná aktualizácia bez názvu.",
+  "publishedAt": "2026-08-21T10:30:00.000Z",
+  "categoryIds": [1]
+}
+
+
+SCENÁR 20 – PUT bez content
+Očakávaný status: 400
+Očakávaná správa: Content is required
+
+{
+  "title": "Aktualizácia bez obsahu",
+  "publishedAt": "2026-08-21T10:30:00.000Z",
+  "categoryIds": [1]
+}
+
+
+SCENÁR 21 – PUT bez dátumu
+Očakávaný status: 400
+Očakávaná správa: A valid publication date is required
+
+{
+  "title": "Aktualizácia bez dátumu",
+  "content": "Pri PUT sú povinné všetky polia.",
+  "categoryIds": [1]
+}
+
+
+SCENÁR 22 – PUT bez kategórií
+Očakávaný status: 400
+Očakávaná správa: At least one valid category ID is required
+
+{
+  "title": "Aktualizácia bez kategórií",
+  "content": "Pri PUT musí byť uvedená aspoň jedna kategória.",
+  "publishedAt": "2026-08-21T10:30:00.000Z",
+  "categoryIds": []
+}
+
+
+SCENÁR 23 – PUT s neexistujúcou kategóriou
+Očakávaný status: 400
+Očakávaná správa: One or more categories do not exist
+
+{
+  "title": "Aktualizácia s neexistujúcou kategóriou",
+  "content": "Validácia prebehne až voči databáze.",
+  "publishedAt": "2026-08-21T10:30:00.000Z",
+  "categoryIds": [999999]
+}
+
+
+==================================================
+PATCH /api/announcements/1
+==================================================
+
+POZOR:
+Scenáre predpokladajú, že oznam s ID 1 existuje.
+
+
+SCENÁR 24 – Úprava iba názvu
+Očakávaný status: 200
+
+{
+  "title": "Nový názov oznamu"
+}
+
+
+SCENÁR 25 – Úprava iba obsahu
+Očakávaný status: 200
+
+{
+  "content": "Toto je nový obsah existujúceho oznamu."
+}
+
+
+SCENÁR 26 – Úprava iba dátumu
+Očakávaný status: 200
+
+{
+  "publishedAt": "2026-09-01T12:00:00.000Z"
+}
+
+
+SCENÁR 27 – Nahradenie kategórií
+Očakávaný status: 200
+
+{
+  "categoryIds": [3, 6]
+}
+
+
+SCENÁR 28 – Úprava viacerých polí naraz
+Očakávaný status: 200
+
+{
+  "title": "Varovanie pred silným vetrom",
+  "content": "Odporúčame zabezpečiť voľne položené predmety na balkónoch a dvoroch.",
+  "publishedAt": "2026-09-02T06:00:00.000Z",
+  "categoryIds": [3, 6]
+}
+
+
+SCENÁR 29 – Prázdny PATCH
+Očakávaný status: 400
+Očakávaná správa: At least one field must be provided
+
+{}
+
+
+SCENÁR 30 – PATCH obsahuje iba neznáme pole
+Očakávaný status: 400
+Očakávaná správa: At least one field must be provided
+
+{
+  "author": "Tester"
+}
+
+
+SCENÁR 31 – Prázdny title
+Očakávaný status: 400
+Očakávaná správa: Title must be a non-empty string
+
+{
+  "title": "   "
+}
+
+
+SCENÁR 32 – Prázdny content
+Očakávaný status: 400
+Očakávaná správa: Content must be a non-empty string
+
+{
+  "content": ""
+}
+
+
+SCENÁR 33 – Neplatný dátum
+Očakávaný status: 400
+Očakávaná správa: Publication date must be a valid date
+
+{
+  "publishedAt": "31. február 2026"
+}
+
+
+SCENÁR 34 – Prázdne kategórie
+Očakávaný status: 400
+Očakávaná správa:
+Category IDs must be a non-empty array of positive integers
+
+{
+  "categoryIds": []
+}
+
+
+SCENÁR 35 – Desatinné ID kategórie
+Očakávaný status: 400
+Očakávaná správa:
+Category IDs must be a non-empty array of positive integers
+
+{
+  "categoryIds": [1.5]
+}
+
+
+SCENÁR 36 – Neexistujúca kategória
+Očakávaný status: 400
+Očakávaná správa: One or more categories do not exist
+
+{
+  "categoryIds": [999999]
+}
+
+
+SCENÁR 37 – Orezanie krajných medzier
+Očakávaný status: 200
+V odpovedi majú byť hodnoty bez krajných medzier.
+
+{
+  "title": "   Upravený názov   ",
+  "content": "   Upravený obsah oznamu.   "
+}
+
+
+==================================================
+REQUEST BEZ BODY
+==================================================
+
+POST /api/announcements
+
+Body:
+Nevkladať žiadny obsah.
+
+Očakávaný status: 400
+Očakávaná správa: Request body is required
+
+
+PATCH /api/announcements/1
+
+Body:
+Nevkladať žiadny obsah.
+
+Očakávaný status: 400
+Očakávaná správa: Request body is required
+
+
+==================================================
+NEPLATNÝ JSON
+==================================================
+
+POST /api/announcements
+
+Očakávaný status: 400
+
+{
+  "title": "Neplatný JSON",
+  "content": "Za poslednou hodnotou je navyše čiarka",
+}
