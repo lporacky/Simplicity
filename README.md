@@ -111,15 +111,19 @@ alebo bez automatického reštartovania:
 npm start
 ```
 
-Tabuľka oznámení bude dostupná na adrese:
+Oznámenia z BE budú dostupné na adrese:
 
 ```text
 http://localhost:3000/api/announcements
 ```
-Zmenil som to na /api/announcements namiesto /announcements, aby to bolo prehladnejšie. FE bude neskôr na adrese /announcements.
 
+Zmenil som to na `/api/announcements` namiesto `/announcements`, aby to bolo prehladnejšie. FE bude neskôr na adrese `/announcements`.
 
-Swagger dokumentácia API bude dostupná na:
+### Testovanie BE
+
+Endpoity oporúčam testovať pomocou Postmana. Jednotlivé scenáre sú priložené v súbore `postman-scenarios.txt`.
+
+Je dostupná aj Swagger dokumentácia API:
 
 ```text
 http://localhost:3000/api-docs
@@ -173,7 +177,7 @@ Pre správne fungovanie aplikácie musia byť súčasne spustené:
 2. Backend na porte `3000`
 3. Frontend cez Vite
 
-## Rýchle spustenie
+## Zhrnutie
 
 Po vytvorení PostgreSQL databázy a nakonfigurovaní súboru `Backend/.env` použite nasledujúce príkazy.
 
@@ -206,3 +210,8 @@ Swagger dokumentáciu otvoríte na:
 ```text
 http://localhost:3000/api-docs
 ```
+
+### Históriu zmien môžete nájsť vo forme pull requetov
+### Kontakt:
+plibor3@gmail.com
+0907 656 857
